@@ -94,3 +94,19 @@ PHASE  IV
 - queries: sample analytical queries
 - docs/design: ERD and data dictionary
 - screenshots: proof of each script run
+
+
+PHASE  V
+
+
+
+## Phase V - PL/SQL Development
+- plsql/README.md: answers to the 8 design questions
+- plsql/functions: 4 functions (validation, lookup, calculation)
+- plsql/procedures: 4 procedures with IN, OUT and IN OUT parameters
+- plsql/packages: pkg_milktrack_ops (specification and body, with a cursor, BULK COLLECT, FORALL and a private function)
+- plsql/analytics: 4 window-function queries (RANK, LAG, running total, NTILE), each with its business question
+- plsql/00_compile_check.sql: proof that every object compiled
+- tests/11_phase5_tests.sql and tests/phase5_test_results.txt: 55 tests (normal, edge, invalid, rollback), all PASS
+- screenshots: evidence of the tests, showing the PDB name
+
