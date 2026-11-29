@@ -1,0 +1,90 @@
+SQL> @C:\milktrack\tests\11_phase5_tests.sql
+Connected.
+
+CON_NAME                                                                                                                                                                                                                    
+------------------------------                                                                                                                                                                                              
+B_29767_PITIE_MILKTRACK_DB                                                                                                                                                                                                  
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+PL/SQL procedure successfully completed.
+
+
+   TEST_NO SUBPROGRAM               CATEGORY  INPUT_DESC                                 EXPECTED       ACTUAL         RESU                                                                                                 
+---------- ------------------------ --------- ------------------------------------------ -------------- -------------- ----                                                                                                 
+         1 fn_is_valid_phone        Normal    0788000001                                 Y              Y              PASS                                                                                                 
+         2 fn_is_valid_phone        Edge      10 digits (minimum)                        Y              Y              PASS                                                                                                 
+         3 fn_is_valid_phone        Edge      15 digits (maximum)                        Y              Y              PASS                                                                                                 
+         4 fn_is_valid_phone        Edge      9 digits (too short)                       N              N              PASS                                                                                                 
+         5 fn_is_valid_phone        Edge      16 digits (too long)                       N              N              PASS                                                                                                 
+         6 fn_is_valid_phone        Invalid   letters abc12345678                        N              N              PASS                                                                                                 
+         7 fn_is_valid_phone        Invalid   NULL                                       N              N              PASS                                                                                                 
+         8 fn_get_rate              Normal    high, today                                500            500            PASS                                                                                                 
+         9 fn_get_rate              Normal    medium, today                              400            400            PASS                                                                                                 
+        10 fn_get_rate              Edge      HIGH in capitals                           500            500            PASS                                                                                                 
+        11 fn_get_rate              Invalid   grade gold                                 ORA-20003      ORA-20003      PASS                                                                                                 
+        12 fn_get_rate              Invalid   date before first price                    ORA-20003      ORA-20003      PASS                                                                                                 
+        13 fn_derive_grade          Normal    pH 6.6, all 4 good                         high           high           PASS                                                                                                 
+        14 fn_derive_grade          Edge      pH 6.5 (lower limit), all good             high           high           PASS                                                                                                 
+        15 fn_derive_grade          Edge      pH 6.8 (upper limit), all good             high           high           PASS                                                                                                 
+        16 fn_derive_grade          Edge      pH 6.4 (just outside), all good            medium         medium         PASS                                                                                                 
+        17 fn_derive_grade          Edge      3 of 4 good                                medium         medium         PASS                                                                                                 
+        18 fn_derive_grade          Edge      2 of 4 good                                low            low            PASS                                                                                                 
+        19 fn_derive_grade          Invalid   pH 15                                      ORA-20005      ORA-20005      PASS                                                                                                 
+        20 fn_derive_grade          Invalid   taste is NULL                              ORA-20005      ORA-20005      PASS                                                                                                 
+        21 sp_register_farmer       Normal    phone " 0788-777-666 " (IN OUT cleaned)    0788777666     0788777666     PASS                                                                                                 
+        22 sp_register_farmer       Normal    farmer id returned (OUT)                   Y              Y              PASS                                                                                                 
+        23 sp_register_farmer       Invalid   duplicate phone                            ORA-20002      ORA-20002      PASS                                                                                                 
+        24 sp_register_farmer       Invalid   phone "123"                                ORA-20001      ORA-20001      PASS                                                                                                 
+        25 sp_register_farmer       Invalid   centre 999 missing                         ORA-20006      ORA-20006      PASS                                                                                                 
+        26 sp_register_farmer       Invalid   blank name                                 ORA-20007      ORA-20007      PASS                                                                                                 
+        27 sp_register_delivery     Normal    100 litres                                 Y              Y              PASS                                                                                                 
+        28 sp_register_delivery     Normal    status after registering                   PENDING        PENDING        PASS                                                                                                 
+        29 sp_register_delivery     Edge      5000 litres (maximum)                      Y              Y              PASS                                                                                                 
+        30 sp_register_delivery     Edge      5000.01 litres (just over)                 ORA-20008      ORA-20008      PASS                                                                                                 
+        31 sp_register_delivery     Edge      0 litres                                   ORA-20008      ORA-20008      PASS                                                                                                 
+        32 sp_register_delivery     Invalid   farmer 9999 missing                        ORA-20009      ORA-20009      PASS                                                                                                 
+        33 sp_register_delivery     Invalid   centre 9999 missing                        ORA-20006      ORA-20006      PASS                                                                                                 
+        34 sp_register_delivery     Invalid   inactive centre                            ORA-20010      ORA-20010      PASS                                                                                                 
+        35 sp_record_quality_test   Invalid   temperature 150                            ORA-20013      ORA-20013      PASS                                                                                                 
+        36 sp_record_quality_test   Rollback  after failed call: tests / status          0 / PENDING    0 / PENDING    PASS                                                                                                 
+        37 sp_record_quality_test   Invalid   pH 15                                      ORA-20005      ORA-20005      PASS                                                                                                 
+        38 sp_record_quality_test   Invalid   delivery 9999999 missing                   ORA-20004      ORA-20004      PASS                                                                                                 
+        39 sp_record_quality_test   Normal    all good, pH 6.6 (grade OUT)               high           high           PASS                                                                                                 
+        40 sp_record_quality_test   Normal    delivery status OUT                        ACCEPTED       ACCEPTED       PASS                                                                                                 
+        41 sp_record_quality_test   Normal    all bad (grade OUT)                        low            low            PASS                                                                                                 
+        42 sp_record_quality_test   Normal    low grade status OUT                       REJECTED       REJECTED       PASS                                                                                                 
+        43 sp_record_quality_test   Invalid   delivery already tested                    ORA-20011      ORA-20011      PASS                                                                                                 
+        44 sp_record_quality_test   Edge      3 of 4 good (grade OUT)                    medium         medium         PASS                                                                                                 
+        45 fn_calc_payment          Normal    delivery A (100 L x 500)                   50000          50000          PASS                                                                                                 
+        46 fn_calc_payment          Edge      rejected delivery C                        0              0              PASS                                                                                                 
+        47 fn_calc_payment          Invalid   delivery 9999999 missing                   ORA-20004      ORA-20004      PASS                                                                                                 
+        48 sp_process_payment       Normal    pay delivery A (amount OUT)                50000          50000          PASS                                                                                                 
+        49 sp_process_payment       Invalid   pay delivery A again                       ORA-20015      ORA-20015      PASS                                                                                                 
+        50 sp_process_payment       Invalid   rejected delivery C                        ORA-20014      ORA-20014      PASS                                                                                                 
+        51 sp_process_payment       Invalid   delivery 9999999 missing                   ORA-20004      ORA-20004      PASS                                                                                                 
+        52 pkg_milktrack_ops        Normal    batch pays unpaid accepted (only B)        1              1              PASS                                                                                                 
+        53 pkg_milktrack_ops        Normal    amount of B (5000 L x 400)                 2000000        2000000        PASS                                                                                                 
+        54 pkg_milktrack_ops        Edge      run again: nothing left to pay             0              0              PASS                                                                                                 
+        55 Transaction              Rollback  row counts after ROLLBACK equal start      5/50/3/1059/10 5/50/3/1059/10 PASS                                                                                                 
+                                                                                         59/1059        59/1059                                                                                                             
+                                                                                                                                                                                                                            
+
+55 rows selected.
+
+
+RESU      TOTAL                                                                                                                                                                                                             
+---- ----------                                                                                                                                                                                                             
+PASS         55                                                                                                                                                                                                             
+
+
+RUN_TIME                                                                                                                                                                                                                    
+-------------------                                                                                                                                                                                                         
+2026-11-28 23:15:30                                                                                                                                                                                                         
+
+SQL> SPOOL OF
+
