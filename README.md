@@ -110,3 +110,18 @@ PHASE  V
 - tests/11_phase5_tests.sql and tests/phase5_test_results.txt: 55 tests (normal, edge, invalid, rollback), all PASS
 - screenshots: evidence of the tests, showing the PDB name
 
+
+
+PHASE6
+
+
+## Phase VI - Advanced Programming and Auditing
+- plsql/triggers: date function, holiday window, audit logger, simple and compound triggers
+- plsql/procedures/05_sp_find_farmer.sql: search procedure that resists SQL injection
+- database/ddl: HOLIDAYS, AUDIT_LOG, SYS_CONFIG, roles and users
+- tests: trigger tests and security tests
+- queries: audit log queries
+- trace: SQL Trace and TKPROF output for two transactions
+- docs/phase6_report.pdf: answers, screenshots and feedback
+- screenshots: evidence of every test, showing the PDB name
+- 
